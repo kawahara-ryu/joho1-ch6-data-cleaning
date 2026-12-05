@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>データクリーニング工場｜ポケット洗濯端末 CLEAN-V10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 固定ユーティリティバー（携帯開発端末ヘッダー） -->
+    <header class="top-utility-bar">
+        <div class="brand-chip">
+            <span class="brand-led" aria-hidden="true"></span>
+            <span class="brand-icon">📟</span>
+            <span class="brand-name">データクリーニング工場</span>
+            <span class="brand-tag">CLEAN-V10 // 情報I 6章</span>
+        </div>
+        <div class="util-actions">
+            <button type="button" class="util-btn" id="btn-home" title="タイトル画面へ戻る">🏠 表紙</button>
+            <button type="button" class="util-btn" id="btn-guide" title="データの前処理・虎の巻を開く">📖 虎の巻</button>
+            <button type="button" class="util-btn" id="btn-bgm" aria-pressed="false" title="工場BGMのON/OFF（初期OFF）">🎵 BGM: OFF</button>
+            <button type="button" class="util-btn active" id="btn-se" aria-pressed="true" title="効果音のON/OFF">🔊 効果音: ON</button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         SCREEN 1: タイトル画面（ポケットデータ洗濯端末 CLEAN-V10）
+         ============================================================ -->
+    <main id="screen-title" class="screen active">
+        <div class="pocket-shell title-card">
+            <div class="device-top-bezel">
+                <span class="device-model">● POCKET LAUNDRY DEVICE // CLEAN-V10</span>
+                <span class="gen-badge-pink">第0世代：生データ育成モード</span>
+            </div>
+
+            <div class="title-inner">
+                <h1 class="game-title">📟 データクリーニング工場</h1>
+                <p class="game-subtitle">〜汚れたデータを洗濯・進化させてピカピカに磨き上げろ〜</p>
+
+                <div class="title-split">
+                    <div class="lcd-hero-bezel">
+                        <div class="lcd-status-row">
+                            <span>LCD-MATRIX 128×64</span>
+                            <span>BATTERY ■■■■</span>
+                        </div>
+                        <div class="hero-frame">
+                            <img src="./hero_factory.jpg" class="hero-img" alt="データクリーニング工場の親方と脱力助手たち">
+                        </div>
+                    </div>
+
+                    <div class="title-right-col">
+                        <div class="oyakata-intro-bubble">
+                            <span class="intro-speaker">🐕 洗濯親方</span>
+                            <p>「ほれ新人、また泥んこデータが山積みだ。<br>5つの洗濯ラインでピカピカに進化させてこい！…ワシはここで腕組んで見張ってるぞ。」</p>
+                        </div>
+
+                        <div class="phase-preview-strip" aria-label="5つの洗浄工程">
+                            <span class="preview-pill">① 尺度仕分け</span>
+                            <span class="preview-pill">② 表記ゆれ＆コード</span>
+                            <span class="preview-pill">③ 外れ値＆グラフ</span>
+                            <span class="preview-pill">④ 欠損値＆0埋め罠</span>
+                            <span class="preview-pill">⑤ 品質検査8問</span>
+                        </div>
+
+                        <div class="title-cta-row">
+                            <button type="button" class="btn-main lego-pulse-guide" id="btn-start-game">▶ 電源ON！データ洗浄スタート</button>
+                            <button type="button" class="btn-sub" id="btn-title-guide">📖 先に虎の巻を見る</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         SCREEN 2: 工場メイン画面（左：つみべん風ポケット端末 ／ 右：洗浄コンソール）
+         ============================================================ -->
+    <main id="screen-game" class="screen">
+        <div class="factory-shell">
+            <!-- 工程ステップ＆スコアバー -->
+            <section class="status-strip">
+                <div class="step-pills" id="step-pills" role="list">
+                    <span class="step-pill" data-step="1">① 尺度</span>
+                    <span class="step-pill" data-step="2">② 表記ゆれ</span>
+                    <span class="step-pill" data-step="3">③ 外れ値</span>
+                    <span class="step-pill" data-step="4">④ 欠損値</span>
+                    <span class="step-pill" data-step="5">⑤ 品質検査</span>
+                </div>
+                <div class="hud-metrics">
+                    <span class="hud-pill score-pill">⭐ <strong id="score-text">0</strong> pt</span>
+                    <span class="hud-pill combo-pill" id="combo-pill">🔥 連続 0</span>
+                </div>
+            </section>
+
+            <div class="progress-track" aria-label="全体の進捗">
+                <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+
+            <!-- 2カラム：左 つみべん風ポケットデータ端末 / 右 洗浄ワークスペース -->
+            <div class="factory-grid">
+                <aside class="boss-column">
+                    <div class="pocket-unit-card" id="boss-card">
+                        <div class="unit-bezel-head">
+                            <span class="unit-led" id="unit-led"></span>
+                            <span class="unit-code">CLEAN-V10</span>
+                            <span class="gen-badge-pink" id="creature-gen-badge">第1世代：泥んこ生データ</span>
+                        </div>
+
+                        <!-- 方眼LCD液晶：汚れデータ生物（ダストっち）リアルタイム進化モニター -->
+                        <div class="lcd-screen-box" id="lcd-screen-box">
+                            <div class="lcd-top-info">
+                                <span id="phase-short-tag">工程 1/5</span>
+                                <span id="clean-pct-lbl">洗浄度 0%</span>
+                            </div>
+                            <div class="lcd-stage-row">
+                                <div class="lcd-creature-wrap" id="lcd-creature-wrap" aria-label="汚れデータ生物の進化表示"></div>
+                                <div class="lcd-boss-mini">
+                                    <img src="./boss_oyakata.jpg" id="boss-avatar" class="boss-avatar" alt="洗濯親方">
+                                    <span class="boss-mood-badge" id="boss-mood-badge">腕組み監視中</span>
+                                </div>
+                            </div>
+                            <div class="lcd-meter-bar">
+                                <div class="lcd-meter-fill" id="lcd-meter-fill" style="width:5%"></div>
+                            </div>
+                            <div class="lcd-creature-name" id="creature-name-lbl">ダストっち Lv.1（泥まみれ）</div>
+                        </div>
+
+                        <!-- つみべん風・黄色レトロ台詞ウィンドウ（親方の指導） -->
+                        <div class="boss-speech-wrap">
+                            <div class="boss-name-bar">
+                                <strong>🐕 洗濯親方</strong>
+                                <span class="speech-tag">MESSAGE</span>
+                            </div>
+                            <div class="boss-speech" id="scenario-msg">
+                                準備はいいか新人？ まずは4つの尺度水準を仕分けるぞ！
+                            </div>
+                        </div>
+
+                        <!-- 携帯端末の物理丸ボタン（A: あわ撫で / B: 豆知識 / C: 虎の巻） -->
+                        <div class="pocket-btn-row" aria-label="端末ミニボタン">
+                            <button type="button" class="pocket-key-btn" id="btn-pet-clean">
+                                <span class="key-cap">A</span>
+                                <span class="key-lbl">🫧 あわ撫で</span>
+                            </button>
+                            <button type="button" class="pocket-key-btn" id="btn-tip-charge">
+                                <span class="key-cap">B</span>
+                                <span class="key-lbl">💡 1行豆知識</span>
+                            </button>
+                            <button type="button" class="pocket-key-btn" id="btn-unit-guide">
+                                <span class="key-cap">C</span>
+                                <span class="key-lbl">📖 虎の巻</span>
+                            </button>
+                        </div>
+
+                        <!-- 脱力助手ぼやき / 1行豆知識表示枠 -->
+                        <div class="helper-mutter" id="helper-mutter">
+                            <span class="helper-tag" id="helper-tag">🍌 ボクバナナ助手</span>
+                            <p class="helper-text" id="helper-text">「皮むけて寒いし定時で帰りたいバナナ…」</p>
+                        </div>
+                    </div>
+
+                    <!-- 非ブロッキング工場ログ -->
+                    <div class="factory-log-box">
+                        <div class="log-head">📟 LAUNDRY-OS // LIVE LOG</div>
+                        <div class="log-body" id="log-text">&gt; 洗浄ライン起動完了。データ投入待機中…</div>
+                    </div>
+                </aside>
+
+                <section class="workspace-column" id="workspace-panel">
+                    <div class="workspace-head">
+                        <h2 class="workspace-title" id="phase-title">工程1：尺度水準 仕分けコンベア</h2>
+                        <span class="workspace-sub" id="phase-sub">質的データ vs 量的データを見極めろ！</span>
+                    </div>
+                    <div id="work-area" class="work-area"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         SCREEN 3: クリア＆リザルト画面
+         ============================================================ -->
+    <main id="screen-clear" class="screen">
+        <div class="pocket-shell clear-card">
+            <div class="device-top-bezel">
+                <span class="device-model">✨ EVOLUTION COMPLETE // CLEAN-V10</span>
+                <span class="gen-badge-pink">最終進化：神・正規化データ 👑</span>
+            </div>
+            <div class="clear-inner">
+                <h2 class="clear-title">🎉 本日のデータ洗浄業務 完了！</h2>
+
+                <div class="clear-hero-frame">
+                    <img src="./clear_laundry.jpg" class="clear-img" alt="洗浄完了を祝う親方と脱力助手たち">
+                </div>
+
+                <div class="result-summary-grid">
+                    <div class="rank-panel">
+                        <span class="rank-caption">親方の評価ランク</span>
+                        <div class="rank-letter" id="rank-display">S</div>
+                        <div class="rank-stars" id="stars-display">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="score-panel">
+                        <div class="score-big" id="score-final">0 pt</div>
+                        <p class="clear-comment" id="clear-comment">「ふっ、悪くない働きだ。特別に定時退勤を許してやろう！」</p>
+                        <div class="phase-star-list" id="phase-star-list"></div>
+                    </div>
+                </div>
+
+                <!-- 品質検査の振り返り＆弱点再特訓 -->
+                <div class="review-action-box" id="review-action-box">
+                    <div class="review-status-text" id="review-status-text">品質検査：8/8問 正解！</div>
+                    <div class="review-btn-row">
+                        <button type="button" class="btn-warn" id="btn-retry-wrong" style="display:none;">🔥 間違えた問題だけ再特訓する！</button>
+                        <button type="button" class="btn-sub" id="btn-open-review">📋 品質検査の全解説を見る</button>
+                    </div>
+                </div>
+
+                <!-- Google Classroom 提出用あいことば（既存文言を厳守維持！） -->
+                <div class="passcode-card">
+                    <div class="passcode-label">📩 Google Classroom 提出用「あいことば」</div>
+                    <div class="passcode-row">
+                        <div class="passcode-text" id="keyword-val">外れ値として検出され、工場長に呼び出されたねこ</div>
+                        <button type="button" class="btn-copy" id="btn-copy-keyword">📋 コピー</button>
+                    </div>
+                </div>
+
+                <div class="clear-footer-row">
+                    <button type="button" class="btn-main" id="btn-replay-all">🔄 最初からもう1シフト働く</button>
+                    <button type="button" class="btn-sub" id="btn-clear-home">🏠 表紙へ戻る</button>
+                </div>
+                <p class="credit-line">BGM / 効果音：Web Audio API 合成（BGM初期OFF）</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         モーダル1: 工程クリア・まとめオーバーレイ
+         ============================================================ -->
+    <div id="event-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="event-title">
+        <div class="modal-dialog event-dialog">
+            <h3 class="modal-title" id="event-title">🧼 工程クリア！</h3>
+            <div class="modal-body" id="event-msg"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-main" id="event-btn">次の洗浄ラインへ ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         モーダル2: データの前処理・虎の巻
+         ============================================================ -->
+    <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+        <div class="modal-dialog guide-dialog">
+            <div class="modal-head-row">
+                <h3 class="modal-title" id="guide-title">📖 データクリーニング虎の巻（共通テスト要点）</h3>
+                <button type="button" class="modal-close-btn" id="btn-close-guide" aria-label="閉じる">✖</button>
+            </div>
+            <div class="modal-body guide-grid">
+                <div class="guide-card">
+                    <h4>① 4つの尺度水準（質的 vs 量的）</h4>
+                    <ul>
+                        <li><strong>🟣 名義尺度（質的）</strong>：種類を区別するだけ（血液型・出席番号・郵便番号）。<strong>平均はNG</strong>、最頻値はOK。</li>
+                        <li><strong>🟣 順序尺度（質的）</strong>：順番に意味あり（満足度・ランキング・5段階評定）。差は等間隔とは限らない。</li>
+                        <li><strong>🔵 間隔尺度（量的）</strong>：差に意味あり（気温℃・偏差値・西暦）。0は「無し」ではないので<strong>2倍（比）はNG</strong>。</li>
+                        <li><strong>🔵 比例尺度（量的）</strong>：差にも比にも意味あり（体重・身長・来店回数）。0は真のゼロ。</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>② 表記ゆれ ＆ コーディング（2026追試ポイント）</h4>
+                    <ul>
+                        <li>「たこ焼き / タコヤキ / ﾀｺﾔｷ」のような<strong>表記ゆれ</strong>を放置すると別項目扱いされ集計が崩壊！</li>
+                        <li>文字をコード番号（例：はい=1 / 模擬店=3001）にする<strong>コーディング</strong>で、表記ゆれ防止・データ量削減・修正容易化ができる。</li>
+                        <li><strong>⚠️ 罠</strong>：名義尺度に振った識別コードの<strong>平均や標準偏差を計算しても無意味！</strong></li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>③ 外れ値・異常値 ＆ データ改ざんNG</h4>
+                    <ul>
+                        <li><strong>外れ値</strong>を放置すると、<strong>平均値</strong>や散布図の<strong>回帰直線の傾き</strong>が大きく狂う（中央値は影響を受けにくい）。</li>
+                        <li><strong>⚠️ 罠</strong>：明らかな入力ミス（体重500kg等）は除外・修正するが、<strong>都合の悪い本物データ（低い評価レビュー等）を勝手に消すのはデータ改ざん（NG）！</strong></li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>④ 欠損値 ＆ 0埋めトラップ（2026本試ポイント）</h4>
+                    <ul>
+                        <li>空白だけでなく <code>-</code>（ハイフン）や <code>不明</code>・<code>N/A</code> などの<strong>隠れ欠損値</strong>を見抜くこと！</li>
+                        <li><strong>⚠️ 罠</strong>：記録なしの欠損値に「とりあえず <code>0</code>」を入れると「数値の0」と解釈され平均値が激減！行除外 or 代表値補完（記録を残す）で対処。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-main" id="btn-close-guide-foot">よし、端末に戻る！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         モーダル3: 品質検査・全解説レビュー ＆ 弱点再特訓
+         ============================================================ -->
+    <div id="review-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="review-title">
+        <div class="modal-dialog guide-dialog">
+            <div class="modal-head-row">
+                <h3 class="modal-title" id="review-title">📋 品質検査 解説レビュー</h3>
+                <button type="button" class="modal-close-btn" id="btn-close-review" aria-label="閉じる">✖</button>
+            </div>
+            <div class="modal-body" id="review-list"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-main" id="btn-close-review-foot">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
