@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./lego-base.css">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./lego-suite.css">
 </head>
 <body>
     <!-- 固定ユーティリティバー（携帯開発端末ヘッダー） -->
@@ -20,6 +21,8 @@
             <span class="brand-tag">CLEAN-V10 // 情報I 6章</span>
         </div>
         <div class="util-actions">
+            <button type="button" class="util-btn" id="btn-suite-mock" title="共通テスト実戦演習を開く">📋 共通テスト演習</button>
+            <button type="button" class="util-btn" id="btn-suite-hub" title="特訓＆推しハブを開く">🔥 特訓＆推し</button>
             <button type="button" class="util-btn" id="btn-home" title="タイトル画面へ戻る">🏠 表紙</button>
             <button type="button" class="util-btn" id="btn-guide" title="データの前処理・虎の巻を開く">📖 虎の巻</button>
             <button type="button" class="util-btn" id="btn-bgm" aria-pressed="false" title="工場BGMのON/OFF（初期OFF）">🎵 BGM: OFF</button>
@@ -315,6 +318,9 @@
     </div>
 
     <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
     <script src="./main.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./suite_exam.js"></script>
 </body>
 </html>
